@@ -1,6 +1,15 @@
-cmake_minimum_required(VERSION 4.3)
-project(cppProject)
+cmake_minimum_required(VERSION 3.16)
+project(RentTech)
 
-set(CMAKE_CXX_STANDARD 26)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-add_executable(cppProject main.cpp)
+add_executable(cppProject
+    main.cpp
+    src/Asset.cpp
+    src/PowerTool.cpp
+    src/ITEquipment.cpp
+    src/FileManager.cpp
+)
+
+target_include_directories(cppProject PRIVATE include)
