@@ -12,6 +12,8 @@ add_executable(cppProject
     src/FileManager.cpp
     src/Client.cpp
     src/RentalManager.cpp
+    src/ReportGenerator.cpp
+    src/Menu.cpp
 )
 
 target_include_directories(cppProject PRIVATE include)
