@@ -12,9 +12,24 @@
 #include <stdexcept>
 #include <utility>
 
+namespace {
+std::string resolveProjectPath(const std::string& path) {
+    std::filesystem::path filePath(path);
+    if (filePath.is_absolute()) return filePath.string();
+
+    std::filesystem::path directory = std::filesystem::current_path();
+    while (!std::filesystem::exists(directory / "data") &&
+           directory.has_parent_path() && directory != directory.root_path()) {
+        directory = directory.parent_path();
+    }
+    return (directory / filePath).string();
+}
+}
+
 Menu::Menu(std::string assetsFile, std::string clientsFile, std::string reportsDirectory)
-    : assetsFile_(std::move(assetsFile)), clientsFile_(std::move(clientsFile)),
-      reportsDirectory_(std::move(reportsDirectory)) {
+    : assetsFile_(resolveProjectPath(assetsFile)),
+      clientsFile_(resolveProjectPath(clientsFile)),
+      reportsDirectory_(resolveProjectPath(reportsDirectory)) {
     assets_ = FileManager::loadAssets(assetsFile_);
     clients_ = FileManager::loadClients(clientsFile_);
 }
