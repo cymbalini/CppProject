@@ -23,12 +23,12 @@ RentalManager::RentalResult RentalManager::rentAsset(
 
     Asset* asset = findAsset(assetId);
     if (asset == nullptr) return {false, "Nie znaleziono sprzętu.", 0.0};
-    if (!asset->isAvailable()) return {false, "Sprzęt jest już wypożyczony.", 0.0};
+    if (!asset->getIsAvailable()) return {false, "Sprzęt jest już wypożyczony.", 0.0};
     Client* client = findClient(clientId);
     if (client == nullptr) return {false, "Nie znaleziono klienta.", 0.0};
 
-    const double estimatedCost = asset->calculateRentalCost() * plannedDays;
-    asset->setAvailable(false);
+    const double estimatedCost = asset->calculateRentalCost(plannedDays);
+    asset->setIsAvailable(false);
     client->addHistoryRecord(Client::HistoryRecord(
         rentalId, assetId, rentalDate, estimatedCost, "Wypożyczony"));
     activeRentals_.push_back({rentalId, assetId, clientId, rentalDate, plannedDays});
@@ -52,12 +52,12 @@ RentalManager::RentalResult RentalManager::returnAsset(
     Client::HistoryRecord* record = client->findHistoryRecord(rentalId);
     if (record == nullptr) return {false, "Brakuje wpisu w historii klienta.", 0.0};
 
-    const double baseCost = asset->calculateRentalCost() * actualDays;
+    const double baseCost = asset->calculateRentalCost(actualDays);
     const int lateDays = actualDays > rentalIt->plannedDays
                              ? actualDays - rentalIt->plannedDays : 0;
     const double totalCost = baseCost + lateFeePerDay_ * lateDays;
 
-    asset->setAvailable(true);
+    asset->setIsAvailable(true);
     record->setDate(returnDate);
     record->setCost(totalCost);
     record->setStatus("Zwrócony: " + returnDate);
