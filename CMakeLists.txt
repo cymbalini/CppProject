@@ -10,6 +10,8 @@ add_executable(cppProject
     src/PowerTool.cpp
     src/ITEquipment.cpp
     src/FileManager.cpp
+    src/ReportGenerator.cpp
+    src/Menu.cpp
 )
 
 target_include_directories(cppProject PRIVATE include)
