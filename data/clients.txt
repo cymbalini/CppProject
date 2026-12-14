@@ -1,1 +1,5 @@
-
+CLIENT "C001" "Anna Kowalska" "anna.kowalska@example.com" 1 "R001" "PT001" "2026-12-10" 315 "Wypozyczony"
+CLIENT "C002" "Jan Nowak" "jan.nowak@example.com" 1 "R002" "IT001" "2026-12-12" 250 "Wypozyczony"
+CLIENT "C003" "Marta Wisniewska" "marta.w@example.com" 0
+CLIENT "C004" "Piotr Zielinski" "piotr.z@example.com" 0
+CLIENT "C005" "Ola Kaminska" "ola.k@example.com" 0

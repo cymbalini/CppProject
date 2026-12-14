@@ -41,6 +41,9 @@ public:
     const HistoryRecord* findHistoryRecord(const std::string& rentalId) const noexcept;
     bool removeHistoryRecord(const std::string& rentalId);
 
+    std::string serialize() const;
+    void deserialize(const std::string& line);
+
 private:
     std::string id_;
     std::string name_;

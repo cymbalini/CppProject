@@ -35,7 +35,7 @@ void PowerTool::setWeight(double newWeight) {
 void PowerTool::setRequiresInspection(bool required) { requiresInspection = required; }
 
 double PowerTool::calculateRentalCost(int days) const {
-    if (days < 0) throw std::invalid_argument("Liczba dni nie moze byc ujemna.");
+    if (days < 0) throw std::invalid_argument("Liczba dni nie może być ujemna.");
     return dailyRate * days;
 }
 

@@ -45,7 +45,7 @@ void ITEquipment::setOs(const std::string& newOs) {
 }
 
 double ITEquipment::calculateRentalCost(int days) const {
-    if (days < 0) throw std::invalid_argument("Liczba dni nie moze byc ujemna.");
+    if (days < 0) throw std::invalid_argument("Liczba dni nie może być ujemna.");
     return dailyRate * days;
 }
 

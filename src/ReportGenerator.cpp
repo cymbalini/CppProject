@@ -7,7 +7,7 @@
 
 void ReportGenerator::generate(const ReportData& data, const std::string& outputFile) {
     std::ofstream out(outputFile);
-    if (!out) throw std::ios::failure("Nie mozna utworzyc raportu: " + outputFile);
+    if (!out) throw std::ios::failure("Nie można utworzyć raportu: " + outputFile);
 
     const std::time_t now = std::time(nullptr);
     std::tm localTime{};
@@ -25,17 +25,17 @@ void ReportGenerator::generate(const ReportData& data, const std::string& output
     out << "RAPORT OPERACYJNY RENTTECH\n"
         << "Data: " << std::put_time(&localTime, "%Y-%m-%d %H:%M:%S") << "\n\n"
         << "PODSUMOWANIE\n"
-        << "Liczba zasobow: " << data.assets.size() << '\n'
-        << "Dostepne: " << available << '\n'
-        << "Wypozyczone: " << rented << '\n'
-        << "Liczba zapisanych klientow: " << data.clients.size() << '\n'
-        << "Suma stawek dobowych calego sprzetu: " << std::fixed << std::setprecision(2)
+        << "Liczba zasobów: " << data.assets.size() << '\n'
+        << "Dostępne: " << available << '\n'
+        << "Wypożyczone: " << rented << '\n'
+        << "Liczba zapisanych klientów: " << data.clients.size() << '\n'
+        << "Suma stawek dobowych całego sprzętu: " << std::fixed << std::setprecision(2)
         << dailyRates << " PLN\n"
-        << "Przychod z wypozyczen: ";
+        << "Przychód z wypożyczeń: ";
     if (data.totalRevenue) out << std::fixed << std::setprecision(2) << *data.totalRevenue << " PLN\n";
-    else out << "niepodlaczony modul historii/wypozyczen\n";
+    else out << "brak zakończonych wypożyczeń\n";
     out << "\n"
-        << "SPRZET\n"
+        << "SPRZĘT\n"
         << std::left << std::setw(14) << "ID" << std::setw(28) << "Nazwa"
         << std::setw(14) << "Stawka/doba" << "Status\n"
         << std::string(72, '-') << '\n';
@@ -44,13 +44,13 @@ void ReportGenerator::generate(const ReportData& data, const std::string& output
         out << std::left << std::setw(14) << asset->getId().substr(0, 13)
             << std::setw(28) << asset->getName().substr(0, 27)
             << std::setw(14) << std::fixed << std::setprecision(2) << asset->getDailyRate()
-            << (asset->getIsAvailable() ? "Dostepny" : "Wypozyczony") << '\n';
+            << (asset->getIsAvailable() ? "Dostępny" : "Wypożyczony") << '\n';
     }
     out << "\nKLIENCI\n";
     for (const auto& client : data.clients) out << "- " << client << '\n';
-    out << "\nWYPOZYCZENIA\n";
-    if (data.rentals.empty()) out << "Brak danych albo modul wypozyczen nie jest podlaczony.\n";
+    out << "\nWYPOŻYCZENIA\n";
+    if (data.rentals.empty()) out << "Brak zarejestrowanych wypożyczeń.\n";
     for (const auto& rental : data.rentals) out << "- " << rental << '\n';
     out.flush();
-    if (!out) throw std::ios::failure("Blad zapisu raportu: " + outputFile);
+    if (!out) throw std::ios::failure("Błąd zapisu raportu: " + outputFile);
 }

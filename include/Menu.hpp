@@ -1,6 +1,8 @@
 #pragma once
 
 #include "Asset.hpp"
+#include "Client.hpp"
+#include "RentalManager.hpp"
 
 #include <memory>
 #include <string>
@@ -14,12 +16,15 @@ public:
 private:
     std::string assetsFile_;
     std::string clientsFile_;
+    std::string rentalsFile_;
     std::string reportsDirectory_;
     std::vector<std::unique_ptr<Asset>> assets_;
-    std::vector<std::string> clients_;
+    std::vector<Client> clients_;
+    RentalManager rentalManager_;
 
     void showAssets() const;
     void showClients() const;
+    void showRentals() const;
     void save();
     void createReport() const;
 
@@ -33,6 +38,7 @@ private:
     void editClient();
     void deleteClient();
     void createRental();
+    void editRental();
     void returnRental();
     void deleteRental();
 };

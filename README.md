@@ -12,19 +12,18 @@ cmake --build build
 ./build/cppProject
 ```
 
-Program nalezy uruchomic z katalogu glownego projektu, aby znalazl pliki w `data/`.
-Menu zawiera podmenu CRUD dla sprzetu, klientow i wypozyczen. Operacje odczytu,
-zapis oraz raport dzialaja na dostepnych klasach; mutacje CRUD sa oznaczone w kodzie
-punktami integracji z `RentalManager`, ktore nalezy podpiac po dolaczeniu warstwy
-Osoby 2. Raport obsluguje biezacy stan oraz sekcje wypozyczen i przychodu po
-przekazaniu ich z logiki biznesowej.
+Menu zawiera podmenu CRUD dla sprzetu, klientow i wypozyczen. Dane sa zapisywane
+po wybraniu opcji zapisu lub przy zamykaniu programu. Program szuka katalogu
+projektu w biezacym katalogu i jego katalogach nadrzednych, wiec mozna go uruchomic
+rowniez z katalogu kompilacji.
 
 ## Format danych
 
-Sprzet jest przechowywany w `data/assets.txt` jako rekordy tekstowe rozpoznawane
-przez `FileManager`. Klienci pozostaja tekstowymi rekordami do czasu podlaczenia
-warstwy `Client` i `RentalManager`. Obsluga `rentals.txt` wymaga dodania metod
-odczytu i zapisu w `FileManager`.
+Sprzet jest przechowywany w `data/assets.txt`, klienci wraz z historia w
+`data/clients.txt`, a aktywne wypozyczenia w `data/rentals.txt`. Kazdy plik ma
+po jednym rekordzie na linie. `FileManager` odczytuje i zapisuje te rekordy.
+Przykladowe dane zawieraja dziesiec pozycji sprzetu, pieciu klientow i dwa aktywne
+wypozyczenia.
 
 ## Architektura i sprawozdanie techniczne
 

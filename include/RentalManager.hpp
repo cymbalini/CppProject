@@ -17,6 +17,9 @@ public:
         std::string clientId;
         std::string rentalDate;
         int plannedDays = 0;
+
+        std::string serialize() const;
+        static ActiveRental deserialize(const std::string& line);
     };
 
     struct RentalResult {
@@ -73,6 +76,7 @@ private:
     const Client* findClient(const std::string& id) const noexcept;
     ActiveRental* findActiveRental(const std::string& rentalId) noexcept;
     const ActiveRental* findActiveRental(const std::string& rentalId) const noexcept;
+    const ActiveRental* findActiveRentalForAsset(const std::string& assetId) const noexcept;
     bool rentalIdExists(const std::string& id) const noexcept;
 
     std::vector<std::unique_ptr<Asset>>& assets_;

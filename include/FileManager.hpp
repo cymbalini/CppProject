@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Asset.hpp"
+#include "Client.hpp"
 
 #include <memory>
 #include <string>
@@ -34,9 +35,9 @@ public:
 
     // Klientow i wypozyczenia zapisujemy po jednym rekordzie na linie.
     // Osoba 2 moze ustalic format rekordu i przekazywac go do tych metod.
-    static std::vector<std::string> loadClients(const std::string& fileName);
+    static std::vector<Client> loadClients(const std::string& fileName);
     static void saveClients(const std::string& fileName,
-                            const std::vector<std::string>& clients);
+                            const std::vector<Client>& clients);
     static std::vector<std::string> loadRentals(const std::string& fileName);
     static void saveRentals(const std::string& fileName,
                             const std::vector<std::string>& rentals);
