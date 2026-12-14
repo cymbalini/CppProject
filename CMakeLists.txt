@@ -5,7 +5,7 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 add_executable(cppProject
-    main.cpp
+    src/main.cpp
     src/Asset.cpp
     src/PowerTool.cpp
     src/ITEquipment.cpp
