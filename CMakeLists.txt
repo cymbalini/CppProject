@@ -10,6 +10,8 @@ add_executable(cppProject
     src/PowerTool.cpp
     src/ITEquipment.cpp
     src/FileManager.cpp
+    src/Client.cpp
+    src/RentalManager.cpp
     src/ReportGenerator.cpp
     src/Menu.cpp
 )
