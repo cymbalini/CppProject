@@ -1,4 +1,3 @@
-
 #include "Menu.hpp"
 
 #include <exception>
@@ -6,6 +5,7 @@
 
 int main() {
     try {
+        // Uruchamiaj program z katalogu projektu, gdzie znajduja sie data/ i reports/.
         Menu menu("data/assets.txt", "data/clients.txt", "reports");
         menu.run();
     } catch (const std::exception& error) {

@@ -22,4 +22,17 @@ private:
     void showClients() const;
     void save();
     void createReport() const;
+
+    void manageAssets();
+    void manageClients();
+    void manageRentals();
+    void addAsset();
+    void editAsset();
+    void deleteAsset();
+    void addClient();
+    void editClient();
+    void deleteClient();
+    void createRental();
+    void returnRental();
+    void deleteRental();
 };
