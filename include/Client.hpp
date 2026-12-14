@@ -35,8 +35,11 @@ public:
     const std::string& getName() const noexcept;
     const std::string& getContact() const noexcept;
     const std::vector<HistoryRecord>& getHistory() const noexcept;
+    void updateDetails(std::string name, std::string contact);
     void addHistoryRecord(HistoryRecord record);
     HistoryRecord* findHistoryRecord(const std::string& rentalId) noexcept;
+    const HistoryRecord* findHistoryRecord(const std::string& rentalId) const noexcept;
+    bool removeHistoryRecord(const std::string& rentalId);
 
 private:
     std::string id_;
