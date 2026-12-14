@@ -13,6 +13,18 @@
 #include <utility>
 
 namespace {
+std::string projectPath(const std::string& path) {
+    std::filesystem::path filePath(path);
+    if (filePath.is_absolute()) return filePath.string();
+
+    std::filesystem::path directory = std::filesystem::current_path();
+    while (!std::filesystem::exists(directory / "data") &&
+           directory.has_parent_path() && directory != directory.root_path()) {
+        directory = directory.parent_path();
+    }
+    return (directory / filePath).string();
+}
+
 bool readChoice(const std::string& prompt, int& choice) {
     std::cout << prompt;
     if (std::cin >> choice) {
@@ -33,8 +45,8 @@ void notConnected(const char* operation, const char* owner, const char* method) 
 }
 
 Menu::Menu(std::string assetsFile, std::string clientsFile, std::string reportsDirectory)
-    : assetsFile_(std::move(assetsFile)), clientsFile_(std::move(clientsFile)),
-      reportsDirectory_(std::move(reportsDirectory)) {
+    : assetsFile_(projectPath(assetsFile)), clientsFile_(projectPath(clientsFile)),
+      reportsDirectory_(projectPath(reportsDirectory)) {
     assets_ = FileManager::loadAssets(assetsFile_);
     clients_ = FileManager::loadClients(clientsFile_);
 }
